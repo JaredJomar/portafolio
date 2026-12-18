@@ -6,7 +6,7 @@ import Header from "@/components/Header"
 import Skills from "@/components/Skills"
 import { projects } from "@/data/projects"
 import { SITE_URL, SOCIAL_LINKS } from "@/lib/site"
-import { getImageSrc } from "@/lib/utils"
+import ScreenshotCarousel from "@/components/ScreenshotCarousel"
 
 type Locale = "en" | "es"
 
@@ -215,23 +215,17 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
               {previewContent.summary}
             </p>
-            {previewProject.screenshots?.[0] ? (
-              <Link
-                href={`${localePath}/projects/${previewProject.slug}`}
-                className="shot-frame group mt-6 block max-w-[720px]"
-              >
-                <img
-                  src={getImageSrc(previewProject.screenshots[0].src)}
-                  alt={previewProject.screenshots[0].alt}
-                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
-                  loading="eager"
+            {previewProject.screenshots?.length ? (
+              <div className="mt-6">
+                <ScreenshotCarousel
+                  screenshots={previewProject.screenshots}
+                  locale={locale}
+                  label={previewContent.title}
+                  variant="preview"
+                  footerRight={previewContent.stack.join(" / ")}
                 />
-              </Link>
+              </div>
             ) : null}
-            <p className="shot-caption max-w-[720px] border border-t-0 border-border">
-              <span>{previewProject.screenshots?.[0]?.caption ?? previewContent.title}</span>
-              <span className="shrink-0">{previewContent.stack.join(" / ")}</span>
-            </p>
           </section>
         ) : null}
 

@@ -3,7 +3,7 @@ import Link from "next/link"
 import Footer from "@/components/Footer"
 import Header from "@/components/Header"
 import type { Project } from "@/types/project"
-import { getImageSrc } from "@/lib/utils"
+import ScreenshotCarousel from "@/components/ScreenshotCarousel"
 
 type Locale = "en" | "es"
 
@@ -146,24 +146,13 @@ export default function ProjectDetail({
             <h2 className="font-mono text-sm font-semibold uppercase tracking-[0.14em]">
               <span className="text-primary">##</span> {labels.screenshots}
             </h2>
-            <div className="mt-6 space-y-6">
-              {project.screenshots.map(({ src, alt, caption }) => (
-                <figure key={src} className="shot-frame max-w-[720px]">
-                  <img
-                    src={getImageSrc(src)}
-                    alt={alt}
-                    className="w-full bg-muted"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  {caption ? (
-                    <figcaption className="shot-caption">
-                      <span>{caption}</span>
-                      <span className="shrink-0 text-muted-foreground/70">{src.split("/").pop()}</span>
-                    </figcaption>
-                  ) : null}
-                </figure>
-              ))}
+            <div className="mt-6">
+              <ScreenshotCarousel
+                screenshots={project.screenshots}
+                locale={locale}
+                label={`${content.title} ${labels.screenshots}`}
+                variant="detail"
+              />
             </div>
           </section>
         ) : null}

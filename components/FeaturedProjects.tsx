@@ -2,7 +2,7 @@ import Link from "next/link"
 
 import { projects } from "@/data/projects"
 import type { Project } from "@/types/project"
-import { getImageSrc } from "@/lib/utils"
+import ScreenshotCarousel from "@/components/ScreenshotCarousel"
 
 type Locale = "en" | "es"
 
@@ -31,22 +31,16 @@ const copy = {
 
 function CaseStudy({ locale, project }: { locale: Locale; project: Project }) {
   const content = project.content[locale]
-  const screenshot = project.screenshots?.[0]
 
   return (
     <article data-testid="project-card" className="border border-border bg-card">
-      {screenshot ? (
-        <Link
-          href={`/${locale}/projects/${project.slug}`}
-          className="group block overflow-hidden border-b border-border"
-        >
-          <img
-            src={getImageSrc(screenshot.src)}
-            alt={screenshot.alt}
-            className="h-48 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015] sm:h-56"
-            loading="lazy"
-          />
-        </Link>
+      {project.screenshots?.length ? (
+        <ScreenshotCarousel
+          screenshots={project.screenshots}
+          locale={locale}
+          label={content.title}
+          variant="featured"
+        />
       ) : null}
       <div className="p-5 sm:p-6">
         <h3 className="text-xl font-semibold">
