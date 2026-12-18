@@ -399,7 +399,7 @@ const projectSeeds: ProjectSeed[] = [
         problem:
           "Archaeological records are scattered across documents and formats, making them hard to search, visualize geographically, and share with the right access controls.",
         solution:
-          "ARCA centralizes archaeological records in a structured web platform: guided record forms, an interactive map view of findings, and role-based access so each user type sees and edits exactly what they should.",
+          "ARCA centralizes archaeological records in a structured web platform: P1 to P5 field record forms, a field dashboard, and role-based interfaces so each user type sees and edits exactly what they should.",
         decisions: [
           "Scoped my front-end work around reusable components and forms so record entry stays consistent across record types.",
           "Built the P1 to P5 field forms and field dashboard around draft, verification, and approval workflows.",
@@ -426,7 +426,7 @@ const projectSeeds: ProjectSeed[] = [
         problem:
           "Los registros arqueológicos están dispersos entre documentos y formatos, lo que dificulta buscarlos, visualizarlos geográficamente y compartirlos con los controles de acceso adecuados.",
         solution:
-          "ARCA centraliza los registros arqueológicos en una plataforma web estructurada: formularios guiados, vista de mapa interactiva y acceso por roles para que cada tipo de usuario vea y edite exactamente lo que le corresponde.",
+          "ARCA centraliza los registros arqueológicos en una plataforma web estructurada: formularios de campo P1 a P5, panel de campo e interfaces por roles para que cada tipo de usuario vea y edite exactamente lo que le corresponde.",
         decisions: [
           "Centré el front-end en componentes y formularios reutilizables para mantener consistencia entre tipos de registro.",
           "Construí los formularios de campo P1 a P5 y el panel de campo alrededor de los flujos de borrador, verificación y aprobación.",
@@ -458,15 +458,20 @@ const projectSeeds: ProjectSeed[] = [
     link: "https://jaredjomar.github.io/portafolio/en/projects/jbooks",
         screenshots: [
       {
-        src: "/jbooks-catalog.png",
+        src: "/jbooks-catalog.jpg",
         alt: "JBooks catalog page showing the book grid with covers, search filters, and loan request buttons",
         caption: "Catalog view with search filters and book cards",
+      },
+      {
+        src: "/jbooks-detail.jpg",
+        alt: "JBooks book detail page with cover, availability, and request button",
+        caption: "Book detail with availability and request action",
       },
     ],
     content: {
       en: {
         summary:
-          "Library management platform where visitors can browse the catalog publicly, members manage loans and holds, and admins control readers, metadata, and reports — all protected by Supabase authentication and Row Level Security.",
+          "Library management platform where visitors can browse the catalog publicly, members manage loans and holds, and admins control readers, metadata, and reports, all protected by Supabase authentication and Row Level Security.",
         context:
           "Small libraries need affordable tooling to manage collections, members, and circulation without enterprise software overhead.",
         problem:
@@ -491,7 +496,7 @@ const projectSeeds: ProjectSeed[] = [
       },
       es: {
         summary:
-          "Plataforma de gestión bibliotecaria donde los visitantes exploran el catálogo públicamente, los miembros gestionan préstamos y reservas, y los administradores controlan lectores, metadatos y reportes — todo protegido con autenticación de Supabase y Row Level Security.",
+          "Plataforma de gestión bibliotecaria donde los visitantes exploran el catálogo públicamente, los miembros gestionan préstamos y reservas, y los administradores controlan lectores, metadatos y reportes, todo protegido con autenticación de Supabase y Row Level Security.",
         context:
           "Las bibliotecas pequeñas necesitan herramientas accesibles para gestionar colecciones, miembros y circulación sin el costo de software empresarial.",
         problem:
@@ -680,6 +685,15 @@ const projectSeeds: ProjectSeed[] = [
     },
   },
   {
+    slug: "ai-usage-tray",
+    title: "AI Usage Tray",
+    icon: "fa-chart-line",
+    description:
+      "Windows system tray app that monitors OpenAI Codex usage limits and reset times at a glance.",
+    technologies: ["Python", "Windows", "System Tray", "API Monitoring"],
+    link: "https://github.com/JaredJomar/ai-usage-tray",
+  },
+  {
     slug: "cracking-the-crime-code",
     title: "Cracking the Crime Code",
     icon: "fa-shield-alt",
@@ -758,7 +772,7 @@ const projectSeeds: ProjectSeed[] = [
     description:
       "A batch script that simplifies downloading books from Internet Archive. It saves your credentials and default image resolution for easy, repeated use.",
     technologies: ["Batch Scripting", "Python", "Archive.org API"],
-    link: "https://github.com/JaredJomar/Projects/tree/main/ArchiveBooksDownloader",
+    link: "https://github.com/JaredJomar/Projects/tree/main/utilities/ArchiveBooksDownloader",
   },
   {
     slug: "note-app",
@@ -767,7 +781,7 @@ const projectSeeds: ProjectSeed[] = [
     description:
       "A PyQt5-based note-taking application with features like text editing, file operations, and keyboard shortcuts for efficient note management.",
     technologies: ["Python", "PyQt5", "GUI Development"],
-    link: "https://github.com/JaredJomar/Projects/tree/main/NoteApp",
+    link: "https://github.com/JaredJomar/Projects/tree/main/apps/NoteApp",
   },
   {
     slug: "pdf-tool",
@@ -777,7 +791,7 @@ const projectSeeds: ProjectSeed[] = [
     description:
       "A powerful PDF utility with a modern dark-themed interface offering comprehensive features: combine PDFs, split into pages, extract specific ranges, rotate pages, compress files, and convert to various formats.",
     technologies: ["Python", "PyQt6", "PyPDF2", "PyMuPDF", "pdf2docx"],
-    link: "https://github.com/JaredJomar/Projects/tree/main/Pdf_Combiner",
+    link: "https://github.com/JaredJomar/Projects/tree/main/apps/Pdf_Combiner",
     screenshots: [
       {
         src: "https://raw.githubusercontent.com/JaredJomar/Projects/main/apps/Pdf_Combiner/main.png",
@@ -815,7 +829,7 @@ const projectSeeds: ProjectSeed[] = [
         ],
         stack: ["Python", "PyQt6", "PyPDF2", "PyMuPDF", "pdf2docx"],
         links: {
-          repo: "https://github.com/JaredJomar/Projects/tree/main/Pdf_Combiner",
+          repo: "https://github.com/JaredJomar/Projects/tree/main/apps/Pdf_Combiner",
         },
       },
       es: {
@@ -847,7 +861,7 @@ const projectSeeds: ProjectSeed[] = [
         ],
         stack: ["Python", "PyQt6", "PyPDF2", "PyMuPDF", "pdf2docx"],
         links: {
-          repo: "https://github.com/JaredJomar/Projects/tree/main/Pdf_Combiner",
+          repo: "https://github.com/JaredJomar/Projects/tree/main/apps/Pdf_Combiner",
         },
       },
     },
@@ -967,7 +981,7 @@ const projectSeeds: ProjectSeed[] = [
     description:
       "A PyQt5-based application for downloading videos and audio from YouTube, leveraging yt-dlp and FFmpeg for high-quality downloads and format conversions.",
     technologies: ["Python", "PyQt5", "yt-dlp", "FFmpeg"],
-    link: "https://github.com/JaredJomar/Projects/tree/main/VideoDownload",
+    link: "https://github.com/JaredJomar/Projects/tree/main/apps/VideoDownload",
     screenshots: [
       {
         src: "https://raw.githubusercontent.com/JaredJomar/Projects/main/apps/VideoDownload/img/main.png",
@@ -997,7 +1011,7 @@ const projectSeeds: ProjectSeed[] = [
         ],
         stack: ["Python", "PyQt5", "yt-dlp", "FFmpeg"],
         links: {
-          repo: "https://github.com/JaredJomar/Projects/tree/main/VideoDownload",
+          repo: "https://github.com/JaredJomar/Projects/tree/main/apps/VideoDownload",
         },
       },
       es: {
@@ -1016,7 +1030,7 @@ const projectSeeds: ProjectSeed[] = [
         ],
         stack: ["Python", "PyQt5", "yt-dlp", "FFmpeg"],
         links: {
-          repo: "https://github.com/JaredJomar/Projects/tree/main/VideoDownload",
+          repo: "https://github.com/JaredJomar/Projects/tree/main/apps/VideoDownload",
         },
       },
     },
@@ -1127,7 +1141,7 @@ const projectSeeds: ProjectSeed[] = [
     description:
       "A suite of Tampermonkey scripts that enhance YouTube with features like auto-liking videos, AdBlock ban bypass, scroll control, and customizable settings.",
     technologies: ["JavaScript", "Tampermonkey", "YouTube API"],
-    link: "https://github.com/JaredJomar/Projects/tree/main/TampermonkeyProjects/Youtube/YouTube Enchantments",
+    link: "https://github.com/JaredJomar/Projects/tree/main/TampermonkeyProjects/Youtube/YouTube%20Enchantments",
   },
   {
     slug: "youtube-adblock-ban-bypass",

@@ -70,7 +70,7 @@ function FeaturedProjectCard({
         </p>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          {content.stack.slice(0, 4).map((item) => (
+          {content.stack.slice(0, 7).map((item) => (
             <span
               key={item}
               className="rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs font-medium text-foreground/80"
@@ -90,7 +90,7 @@ function FeaturedProjectCard({
 }
 
 export default function FeaturedProjects({ locale }: { locale: Locale }) {
-  const featuredProjects = projects.filter((project) => project.featured).slice(0, 4)
+  const featuredProjects = projects.filter((project) => project.featured).slice(0, 7)
 
   return (
     <section

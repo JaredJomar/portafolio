@@ -82,7 +82,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
   const copy = homeCopy[locale]
   const localePath = locale === "en" ? "/en" : "/es"
   const previewProject =
-    projects.find((project) => project.slug === "walletalert") ??
+    projects.find((project) => project.slug === "arca") ??
     projects.find((project) => project.featured && project.screenshots?.length)
   const previewContent = previewProject?.content[locale]
 

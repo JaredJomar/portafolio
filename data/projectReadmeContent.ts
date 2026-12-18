@@ -9,14 +9,10 @@ export const README_CONTENT_OVERRIDES: Record<
 > = {
   vic: {
     en: {
-      links: {
-        live: "https://nprdb-app-test-fall2024-5e22b455dcd3.herokuapp.com/",
-      },
+      links: {},
     },
     es: {
-      links: {
-        live: "https://nprdb-app-test-fall2024-5e22b455dcd3.herokuapp.com/",
-      },
+      links: {},
     },
   },
   "cracking-the-crime-code": {
