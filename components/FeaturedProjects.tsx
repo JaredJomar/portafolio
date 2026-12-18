@@ -70,12 +70,17 @@ function IndexRow({ locale, project }: { locale: Locale; project: Project }) {
     <Link
       href={`/${locale}/projects/${project.slug}`}
       data-testid="project-card"
-      className="index-row group grid gap-1 py-4 sm:grid-cols-[14rem_1fr_15rem] sm:items-baseline sm:gap-6"
+      className="index-row group grid gap-1 py-4 sm:grid-cols-[13rem_1fr_17rem] sm:items-baseline sm:gap-6"
     >
       <span className="font-semibold group-hover:text-primary">{content.title}</span>
       <span className="text-sm leading-relaxed text-muted-foreground">{content.summary}</span>
-      <span className="font-mono text-xs leading-relaxed text-muted-foreground sm:text-right">
-        {content.stack.slice(0, 4).join(" / ")}
+      <span className="font-mono text-[11px] leading-relaxed text-muted-foreground sm:text-right">
+        {content.stack.slice(0, 4).map((item, i, arr) => (
+          <span key={item} className="whitespace-nowrap">
+            {item}
+            {i < arr.length - 1 ? " / " : ""}
+          </span>
+        ))}
       </span>
     </Link>
   )
