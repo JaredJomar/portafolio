@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 
 import { projects } from "@/data/projects"
 import type { Project } from "@/types/project"
@@ -7,126 +6,127 @@ import { getImageSrc } from "@/lib/utils"
 
 type Locale = "en" | "es"
 
+const TOP_CASE_STUDIES = ["arca", "jbooks", "walletalert"]
+
 const copy = {
   en: {
-    eyebrow: "Featured work",
+    eyebrow: "featured work",
     title: "Selected case studies",
     description:
       "A focused set of projects that best represent product thinking, implementation depth, and delivery range.",
-    cta: "View all projects",
-    cardCta: "Read case study",
-    fallbackLabel: "Case study",
+    cta: "view all projects",
+    cardCta: "read case study",
+    moreTitle: "more featured",
   },
   es: {
-    eyebrow: "Trabajo destacado",
+    eyebrow: "trabajo destacado",
     title: "Casos de estudio seleccionados",
     description:
       "Una muestra breve de proyectos que representan mejor el enfoque de producto, la profundidad técnica y el rango de entrega.",
-    cta: "Ver todos los proyectos",
-    cardCta: "Ver estudio de caso",
-    fallbackLabel: "Caso de estudio",
+    cta: "ver todos los proyectos",
+    cardCta: "ver estudio de caso",
+    moreTitle: "más destacados",
   },
 } as const
 
-function FeaturedProjectCard({
-  locale,
-  project,
-}: {
-  locale: Locale
-  project: Project
-}) {
+function CaseStudy({ locale, project }: { locale: Locale; project: Project }) {
   const content = project.content[locale]
   const screenshot = project.screenshots?.[0]
+
+  return (
+    <article data-testid="project-card" className="border border-border bg-card">
+      {screenshot ? (
+        <Link
+          href={`/${locale}/projects/${project.slug}`}
+          className="block overflow-hidden border-b border-border"
+        >
+          <img
+            src={getImageSrc(screenshot.src)}
+            alt={screenshot.alt}
+            className="h-64 w-full object-cover object-top sm:h-80"
+            loading="lazy"
+          />
+        </Link>
+      ) : null}
+      <div className="p-6">
+        <h3 className="text-xl font-semibold">
+          <Link href={`/${locale}/projects/${project.slug}`} className="hover:text-primary">
+            {content.title}
+          </Link>
+        </h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{content.summary}</p>
+        <p className="mt-4 font-mono text-xs text-muted-foreground">
+          {content.stack.join(" / ")}
+        </p>
+        <Link
+          href={`/${locale}/projects/${project.slug}`}
+          className="mt-4 inline-block font-mono text-sm text-primary hover:underline"
+        >
+          [{copy[locale].cardCta} -&gt;]
+        </Link>
+      </div>
+    </article>
+  )
+}
+
+function IndexRow({ locale, project }: { locale: Locale; project: Project }) {
+  const content = project.content[locale]
 
   return (
     <Link
       href={`/${locale}/projects/${project.slug}`}
       data-testid="project-card"
-      className="group overflow-hidden rounded-3xl border border-border/60 bg-card/75 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
+      className="group grid gap-1 py-4 sm:grid-cols-[14rem_1fr_auto] sm:items-baseline sm:gap-6"
     >
-      {screenshot ? (
-        <div className="h-52 overflow-hidden border-b border-border/60 bg-muted/20">
-          <img
-            src={getImageSrc(screenshot.src)}
-            alt={screenshot.alt}
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-            loading="lazy"
-          />
-        </div>
-      ) : (
-        <div className="flex h-52 items-end border-b border-border/60 bg-[radial-gradient(circle_at_top_left,_rgba(37,99,235,0.26),_transparent_35%),linear-gradient(135deg,_rgba(15,23,42,0.96),_rgba(30,41,59,0.84))] p-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-blue-100/90">
-            {copy[locale].fallbackLabel}
-          </p>
-        </div>
-      )}
-
-      <div className="p-6">
-        <h3 className="text-2xl font-semibold leading-tight transition-colors group-hover:text-primary">
-          {content.title}
-        </h3>
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          {content.summary}
-        </p>
-
-        <div className="mt-5 flex flex-wrap gap-2">
-          {content.stack.slice(0, 7).map((item) => (
-            <span
-              key={item}
-              className="rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs font-medium text-foreground/80"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">
-          {copy[locale].cardCta}
-          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-        </div>
-      </div>
+      <span className="font-semibold group-hover:text-primary">{content.title}</span>
+      <span className="text-sm leading-relaxed text-muted-foreground">{content.summary}</span>
+      <span className="font-mono text-xs text-muted-foreground">
+        {content.stack.slice(0, 4).join(" / ")}
+      </span>
     </Link>
   )
 }
 
 export default function FeaturedProjects({ locale }: { locale: Locale }) {
-  const featuredProjects = projects.filter((project) => project.featured).slice(0, 7)
+  const featured = projects.filter((project) => project.featured)
+  const top = TOP_CASE_STUDIES.map((slug) =>
+    featured.find((project) => project.slug === slug),
+  ).filter((project): project is Project => Boolean(project))
+  const rest = featured.filter((project) => !TOP_CASE_STUDIES.includes(project.slug))
 
   return (
-    <section
-      id="projects"
-      data-testid="featured-projects"
-      className="border-y border-border/40 bg-gradient-to-b from-background/60 to-background py-24 transition-colors duration-300"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary/80">
-              {copy[locale].eyebrow}
-            </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-              {copy[locale].title}
-            </h2>
-            <p className="mt-4 text-lg font-medium text-muted-foreground">
-              {copy[locale].description}
-            </p>
-          </div>
-
-          <Link
-            href={`/${locale}/projects`}
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
-          >
-            {copy[locale].cta}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+    <section id="projects" data-testid="featured-projects" className="border-b border-border py-14">
+      <div className="flex flex-wrap items-baseline justify-between gap-4">
+        <div>
+          <p className="term-label">{copy[locale].eyebrow}</p>
+          <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">{copy[locale].title}</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
+            {copy[locale].description}
+          </p>
         </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {featuredProjects.map((project) => (
-            <FeaturedProjectCard key={project.slug} locale={locale} project={project} />
-          ))}
-        </div>
+        <Link href={`/${locale}/projects`} className="font-mono text-sm text-primary hover:underline">
+          [{copy[locale].cta} -&gt;]
+        </Link>
       </div>
+
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        {top.map((project, index) => (
+          <div key={project.slug} className={index === 0 ? "lg:col-span-2" : undefined}>
+            <CaseStudy locale={locale} project={project} />
+          </div>
+        ))}
+      </div>
+
+      {rest.length ? (
+        <div className="mt-12">
+          <p className="term-label">{copy[locale].moreTitle}</p>
+          <div className="mt-4 divide-y divide-border border-y border-border">
+            {rest.map((project) => (
+              <IndexRow key={project.slug} locale={locale} project={project} />
+            ))}
+          </div>
+        </div>
+      ) : null}
     </section>
   )
 }

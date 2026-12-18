@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { ArrowRight, Download, Mail } from "lucide-react"
 
 import FeaturedProjects from "@/components/FeaturedProjects"
 import Footer from "@/components/Footer"
@@ -13,16 +12,21 @@ type Locale = "en" | "es"
 
 const homeCopy = {
   en: {
-    eyebrow: "Computer Engineering Graduate · Puerto Rico",
-    title: "I build practical software with clear product intent.",
+    role: "Computer Engineering Graduate",
+    location: "Puerto Rico",
     description:
       "Portfolio focused on full-stack web apps, desktop tooling, automation, and applied AI workflows. I care about useful scope, strong defaults, and maintainable delivery.",
-    primaryCta: "Browse projects",
-    secondaryCta: "Email me",
-    resumeCta: "View resume",
     availability: "Open to full-time entry-level roles starting January 2027.",
-    previewLabel: "Selected work",
-    previewTitle: "Case study preview",
+    stackLine: "Next.js / React / TypeScript / Python / Node.js / PostgreSQL",
+    links: {
+      projects: "projects",
+      github: "github",
+      linkedin: "linkedin",
+      resume: "resume",
+      email: "email",
+    },
+    previewLabel: "latest case study",
+    open: "open",
     proofTitle: "What I optimize for",
     proofCards: [
       {
@@ -40,21 +44,30 @@ const homeCopy = {
     ],
     stats: [
       { value: `${projects.length}+`, label: "public projects" },
-      { value: `${projects.filter((project) => project.featured).length}`, label: "featured case studies" },
+      {
+        value: `${projects.filter((project) => project.featured).length}`,
+        label: "featured case studies",
+      },
       { value: "2", label: "site languages" },
     ],
   },
   es: {
-    eyebrow: "Graduado de Ingeniería en Computadoras · Puerto Rico",
-    title: "Construyo software útil con enfoque de producto y ejecución clara.",
+    role: "Graduado de Ingeniería en Computadoras",
+    location: "Puerto Rico",
     description:
       "Portafolio centrado en aplicaciones web full-stack, herramientas de escritorio, automatización y flujos de IA aplicada. Me enfoco en resolver problemas reales con buen criterio técnico, alcance útil y código mantenible.",
-    primaryCta: "Ver proyectos",
-    secondaryCta: "Escríbeme",
-    resumeCta: "Ver CV",
-    availability: "Disponible para posiciones full-time de nivel inicial a partir de enero de 2027.",
-    previewLabel: "Trabajo destacado",
-    previewTitle: "Vista previa del caso de estudio",
+    availability:
+      "Disponible para posiciones full-time de nivel inicial a partir de enero de 2027.",
+    stackLine: "Next.js / React / TypeScript / Python / Node.js / PostgreSQL",
+    links: {
+      projects: "proyectos",
+      github: "github",
+      linkedin: "linkedin",
+      resume: "cv",
+      email: "email",
+    },
+    previewLabel: "caso de estudio reciente",
+    open: "abrir",
     proofTitle: "Lo que priorizo al construir",
     proofCards: [
       {
@@ -72,7 +85,10 @@ const homeCopy = {
     ],
     stats: [
       { value: `${projects.length}+`, label: "proyectos públicos" },
-      { value: `${projects.filter((project) => project.featured).length}`, label: "casos destacados" },
+      {
+        value: `${projects.filter((project) => project.featured).length}`,
+        label: "casos destacados",
+      },
       { value: "2", label: "idiomas del sitio" },
     ],
   },
@@ -91,10 +107,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
     "@type": "Person",
     name: "Jared Cruz",
     url: `${SITE_URL}${localePath}/`,
-    jobTitle:
-      locale === "en"
-        ? "Computer Engineering Graduate"
-        : "Graduado de Ingeniería en Computadoras",
+    jobTitle: copy.role,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Puerto Rico",
@@ -102,157 +115,142 @@ export default function HomePage({ locale }: { locale: Locale }) {
     sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
   }
 
+  const heroLinks = [
+    { href: `${localePath}/projects`, label: copy.links.projects, external: false },
+    { href: SOCIAL_LINKS.github, label: copy.links.github, external: true },
+    { href: SOCIAL_LINKS.linkedin, label: copy.links.linkedin, external: true },
+    { href: SOCIAL_LINKS.resume, label: copy.links.resume, external: true },
+    { href: SOCIAL_LINKS.email, label: copy.links.email, external: false },
+  ]
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main>
+      <main className="mx-auto max-w-6xl px-4 sm:px-6">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
 
-        <section className="relative overflow-hidden border-b border-border/40">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(37,99,235,0.18),_transparent_38%),radial-gradient(circle_at_bottom_right,_rgba(14,165,233,0.12),_transparent_32%)]" />
-          <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:items-start">
-              <div className="max-w-3xl">
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary/80">
-                  {copy.eyebrow}
-                </p>
-                <h1 className="mt-6 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-                  {copy.title}
-                </h1>
-                <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-                  {copy.description}
-                </p>
+        {/* README-style hero */}
+        <section className="border-b border-border py-14 sm:py-20">
+          <p className="font-mono text-sm text-muted-foreground">
+            <span className="text-primary">$</span> whoami
+          </p>
+          <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+            Jared Jomar Cruz Colón
+          </h1>
+          <p className="mt-3 font-mono text-sm text-muted-foreground sm:text-base">
+            {copy.role} <span className="text-primary">·</span> {copy.location}
+          </p>
+          <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">
+            {copy.description}
+          </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <Link href={`${localePath}/projects`} className="btn-primary text-base">
-                    {copy.primaryCta}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <a href={SOCIAL_LINKS.email} className="btn-secondary text-base">
-                    <Mail className="h-4 w-4" />
-                    {copy.secondaryCta}
-                  </a>
-                  <a
-                    href={SOCIAL_LINKS.resume}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background/70 px-5 py-3 text-base font-medium transition-colors hover:bg-accent"
-                  >
-                    <Download className="h-4 w-4" />
-                    {copy.resumeCta}
-                  </a>
-                </div>
-
-                <p className="mt-6 text-sm font-medium text-muted-foreground">
-                  {copy.availability}
-                </p>
-
-                <div className="mt-10 grid gap-4 sm:grid-cols-3">
-                  {copy.stats.map((stat) => (
-                    <div
-                      key={stat.label}
-                      className="rounded-2xl border border-border/60 bg-card/70 p-5 shadow-sm backdrop-blur"
-                    >
-                      <div className="text-3xl font-bold text-foreground">{stat.value}</div>
-                      <div className="mt-2 text-sm text-muted-foreground">{stat.label}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-3xl border border-border/60 bg-card/80 p-6 shadow-xl backdrop-blur">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary/80">
-                      {copy.previewLabel}
-                    </p>
-                    <h2 className="mt-2 text-2xl font-semibold">{copy.previewTitle}</h2>
-                  </div>
-                  {previewProject ? (
-                    <Link
-                      href={`${localePath}/projects/${previewProject.slug}`}
-                      className="text-sm font-medium text-primary transition-colors hover:text-primary/80"
-                    >
-                      {locale === "en" ? "Open" : "Abrir"}
-                    </Link>
-                  ) : null}
-                </div>
-
-                {previewProject && previewContent ? (
-                  <div className="mt-6 space-y-5">
-                    {previewProject.screenshots?.[0] ? (
-                      <div className="overflow-hidden rounded-2xl border border-border/60 bg-muted/30">
-                        <img
-                          src={getImageSrc(previewProject.screenshots[0].src)}
-                          alt={previewProject.screenshots[0].alt}
-                          className="h-60 w-full object-cover object-top"
-                          loading="eager"
-                        />
-                      </div>
-                    ) : null}
-
-                    <div>
-                      <h3 className="text-xl font-semibold">{previewContent.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                        {previewContent.summary}
-                      </p>
-                    </div>
-
-                    <ul className="grid gap-2">
-                      {previewContent.features.slice(0, 3).map((feature) => (
-                        <li
-                          key={feature}
-                          className="rounded-xl border border-border/60 bg-background/60 px-4 py-3 text-sm text-muted-foreground"
-                        >
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap gap-2">
-                      {previewContent.stack.slice(0, 5).map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-border/60 bg-background/70 px-3 py-1 text-xs font-medium text-foreground/80"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-              </div>
+          <dl className="mt-8 space-y-2 font-mono text-sm">
+            <div className="flex flex-wrap gap-x-3">
+              <dt className="w-24 shrink-0 text-muted-foreground">stack</dt>
+              <dd>{copy.stackLine}</dd>
             </div>
+            <div className="flex flex-wrap gap-x-3">
+              <dt className="w-24 shrink-0 text-muted-foreground">status</dt>
+              <dd>
+                <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary align-middle" />
+                {copy.availability}
+              </dd>
+            </div>
+            <div className="flex flex-wrap gap-x-3">
+              <dt className="w-24 shrink-0 text-muted-foreground">links</dt>
+              <dd className="flex flex-wrap gap-x-4 gap-y-1">
+                {heroLinks.map((link) =>
+                  link.external ? (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary hover:underline"
+                    >
+                      [{link.label}]
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      className="text-primary hover:underline"
+                    >
+                      [{link.label}]
+                    </Link>
+                  ),
+                )}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-3 border-t border-border pt-6 font-mono text-sm">
+            {copy.stats.map((stat) => (
+              <p key={stat.label}>
+                <span className="text-xl font-bold text-foreground">{stat.value}</span>{" "}
+                <span className="text-muted-foreground">{stat.label}</span>
+              </p>
+            ))}
           </div>
         </section>
 
-        <section className="py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary/80">
-                {locale === "en" ? "Working style" : "Forma de trabajo"}
-              </p>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                {copy.proofTitle}
-              </h2>
+        {/* Latest case study, large screenshot */}
+        {previewProject && previewContent ? (
+          <section className="border-b border-border py-14">
+            <div className="flex items-baseline justify-between gap-4">
+              <p className="term-label">{copy.previewLabel}</p>
+              <Link
+                href={`${localePath}/projects/${previewProject.slug}`}
+                className="font-mono text-sm text-primary hover:underline"
+              >
+                [{copy.open} -&gt;]
+              </Link>
             </div>
+            <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">
+              {previewContent.title}
+            </h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+              {previewContent.summary}
+            </p>
+            {previewProject.screenshots?.[0] ? (
+              <Link
+                href={`${localePath}/projects/${previewProject.slug}`}
+                className="mt-6 block overflow-hidden border border-border"
+              >
+                <img
+                  src={getImageSrc(previewProject.screenshots[0].src)}
+                  alt={previewProject.screenshots[0].alt}
+                  className="w-full object-cover object-top"
+                  loading="eager"
+                />
+              </Link>
+            ) : null}
+            <p className="mt-4 font-mono text-xs text-muted-foreground">
+              {previewContent.stack.join(" / ")}
+            </p>
+          </section>
+        ) : null}
 
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {copy.proofCards.map((card) => (
-                <article
-                  key={card.title}
-                  className="rounded-3xl border border-border/60 bg-card/70 p-6 shadow-sm"
-                >
-                  <h3 className="text-lg font-semibold">{card.title}</h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">
-                    {card.body}
-                  </p>
-                </article>
-              ))}
-            </div>
+        {/* Working style */}
+        <section className="border-b border-border py-14">
+          <p className="term-label">{locale === "en" ? "working style" : "forma de trabajo"}</p>
+          <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">{copy.proofTitle}</h2>
+          <div className="mt-8 divide-y divide-border border-y border-border">
+            {copy.proofCards.map((card, index) => (
+              <article
+                key={card.title}
+                className="grid gap-2 py-5 sm:grid-cols-[3rem_16rem_1fr] sm:gap-6"
+              >
+                <p className="font-mono text-sm text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="font-semibold">{card.title}</h3>
+                <p className="leading-relaxed text-muted-foreground">{card.body}</p>
+              </article>
+            ))}
           </div>
         </section>
 

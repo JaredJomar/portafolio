@@ -3,68 +3,38 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    /* Light mode colors - enhanced professional palette */
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-
-    --primary: 221 83% 50%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 222 47% 11%;
-
-    --muted: 220 14% 96%;
-    --muted-foreground: 215 16% 47%;
-
-    --accent: 220 14% 96%;
-    --accent-foreground: 222 47% 11%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 221 83% 50%;
-
-    --radius: 0.75rem;
-  }
-
+  :root,
   .dark {
-    /* Dark mode colors - enhanced contrast and elegance */
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
+    /* Developer terminal: near-black neutral, one green accent */
+    --background: 0 0% 5%;
+    --foreground: 0 0% 90%;
 
-    --card: 220 45% 10%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 90%;
 
-    --popover: 220 45% 10%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 90%;
 
-    --primary: 217 91% 60%;
-    --primary-foreground: 222 47% 8%;
+    --primary: 137 55% 55%;
+    --primary-foreground: 0 0% 5%;
 
-    --secondary: 217 33% 16%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 0 0% 90%;
 
-    --muted: 217 33% 16%;
-    --muted-foreground: 215 20% 75%;
+    --muted: 0 0% 11%;
+    --muted-foreground: 0 0% 62%;
 
-    --accent: 217 33% 16%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 0 0% 14%;
+    --accent-foreground: 0 0% 95%;
 
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 217 33% 22%;
-    --input: 217 33% 22%;
-    --ring: 217 91% 60%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 137 55% 55%;
+
+    --radius: 0.25rem;
   }
 }
 
@@ -75,9 +45,14 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01" on;
   }
 
-  /* Improved typography scale */
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
   h1,
   h2,
   h3,
@@ -86,100 +61,23 @@
   h6 {
     @apply tracking-tight font-semibold;
   }
-
-  h1 {
-    @apply text-4xl md:text-5xl lg:text-6xl;
-  }
-
-  h2 {
-    @apply text-3xl md:text-4xl;
-  }
-
-  h3 {
-    @apply text-2xl md:text-3xl;
-  }
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+/* Monospace metadata label, e.g. section eyebrows and table headers */
+.term-label {
+  @apply font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground;
 }
 
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-6px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
+.term-label::before {
+  content: "// ";
+  color: hsl(var(--primary));
 }
 
-.animate-glow {
-  animation: glow 4s ease-in-out infinite;
-}
-
-@keyframes glow {
-
-  0%,
-  100% {
-    opacity: 0.8;
-    filter: brightness(1);
-  }
-
-  50% {
-    opacity: 1;
-    filter: brightness(1.2);
-  }
-}
-
-.glass-effect {
-  @apply bg-background/70 backdrop-blur-xl border border-border/30 rounded-xl shadow-sm;
-}
-
-.bg-gradient-text {
-  @apply text-foreground;
-}
-
-.bg-gradient-text-light {
-  @apply text-foreground;
-}
-
-.bg-gradient-text-dark {
-  @apply text-foreground;
-}
-
-@supports (-webkit-background-clip: text) or (background-clip: text) {
-  .bg-gradient-text {
-    @apply bg-clip-text text-transparent;
-  }
-
-  .bg-gradient-text-light {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-500;
-  }
-
-  .bg-gradient-text-dark {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-blue-700;
-  }
-}
-
-/* Improved Card Styles */
-.card-elevated {
-  @apply bg-card border border-border shadow-md hover:shadow-xl transition-all duration-300 rounded-xl;
-}
-
-.card-interactive {
-  @apply card-elevated hover:border-primary/40 hover:-translate-y-1 hover:shadow-2xl;
-}
-
-/* Professional button styles */
+/* Square terminal buttons */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-medium rounded-lg px-6 py-3 hover:bg-primary/90 transition-all duration-200 shadow-sm hover:shadow-md;
+  @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-mono text-sm font-medium rounded-sm px-5 py-2.5 hover:bg-primary/85 transition-colors;
 }
 
 .btn-secondary {
-  @apply bg-secondary text-secondary-foreground font-medium rounded-lg px-6 py-3 border border-border hover:bg-accent hover:text-accent-foreground transition-all duration-200;
+  @apply inline-flex items-center justify-center gap-2 bg-transparent text-foreground font-mono text-sm font-medium rounded-sm px-5 py-2.5 border border-border hover:border-primary hover:text-primary transition-colors;
 }

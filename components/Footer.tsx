@@ -1,6 +1,5 @@
 "use client"
 
-import { Github, Linkedin, Mail, ArrowUp } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -12,94 +11,58 @@ export default function Footer() {
   const localeHome = isSpanish ? "/es" : "/en"
 
   const copy = {
-    home: isSpanish ? "Inicio" : "Home",
-    projects: isSpanish ? "Proyectos" : "Projects",
-    skills: isSpanish ? "Capacidades" : "Capabilities",
-    contact: isSpanish ? "Contacto" : "Contact",
+    home: isSpanish ? "inicio" : "home",
+    projects: isSpanish ? "proyectos" : "projects",
+    skills: isSpanish ? "capacidades" : "capabilities",
+    contact: isSpanish ? "contacto" : "contact",
     builtWith: isSpanish
-      ? "Hecho con Next.js, Tailwind CSS y un enfoque en la claridad."
-      : "Built with Next.js, Tailwind CSS, and a bias for clarity.",
+      ? "Hecho con Next.js y Tailwind CSS."
+      : "Built with Next.js and Tailwind CSS.",
     copyright: isSpanish
       ? `© ${new Date().getFullYear()} Jared Cruz. Portafolio bilingüe.`
       : `© ${new Date().getFullYear()} Jared Cruz. Bilingual portfolio.`,
   }
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    })
-  }
+  const linkClass =
+    "font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
 
   return (
-    <footer className="bg-card py-12 mt-16 border-t border-border/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center mb-8">
-          <div className="text-2xl font-bold bg-gradient-text mb-4 md:mb-0">Jared Cruz</div>
-
-          <div className="flex space-x-5 mb-6 md:mb-0">
-            <a
-              href={SOCIAL_LINKS.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-secondary/10 transition-colors"
-              aria-label="GitHub"
-            >
-              <Github className="w-5 h-5" />
-            </a>
-            <a
-              href={SOCIAL_LINKS.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-secondary/10 transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-5 h-5" />
-            </a>
-            <a
-              href={SOCIAL_LINKS.email}
-              className="p-2 rounded-full hover:bg-secondary/10 transition-colors"
-              aria-label="Email"
-            >
-              <Mail className="w-5 h-5" />
-            </a>
+    <footer className="mt-24 border-t border-border">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+          <div>
+            <p className="font-mono text-sm font-semibold">
+              <span className="text-primary">~/</span>jared-cruz
+            </p>
+            <p className="mt-2 font-mono text-xs text-muted-foreground">
+              {copy.copyright}
+            </p>
+            <p className="mt-1 font-mono text-xs text-muted-foreground/70">
+              {copy.builtWith}
+            </p>
           </div>
 
-          <button
-            onClick={scrollToTop}
-            className="p-3 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors group"
-            aria-label="Scroll to top"
-          >
-            <ArrowUp className="w-5 h-5 text-primary group-hover:transform group-hover:-translate-y-1 transition-transform" />
-          </button>
-        </div>
-
-        <div className="border-t border-border/20 pt-6 pb-4 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
-            <Link href={localeHome} className="transition-colors hover:text-foreground">
-              {copy.home}
+          <nav className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href={localeHome} className={linkClass}>
+              [{copy.home}]
             </Link>
-            <Link
-              href={`${localeHome}/projects`}
-              className="transition-colors hover:text-foreground"
-            >
-              {copy.projects}
+            <Link href={`${localeHome}/projects`} className={linkClass}>
+              [{copy.projects}]
             </Link>
-            <Link
-              href={`${localeHome}#skills`}
-              className="transition-colors hover:text-foreground"
-            >
-              {copy.skills}
+            <Link href={`${localeHome}#skills`} className={linkClass}>
+              [{copy.skills}]
             </Link>
-            <a href={SOCIAL_LINKS.email} className="transition-colors hover:text-foreground">
-              {copy.contact}
+            <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              [github]
             </a>
-          </div>
-
-          <div className="text-sm text-muted-foreground">{copy.copyright}</div>
+            <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              [linkedin]
+            </a>
+            <a href={SOCIAL_LINKS.email} className={linkClass}>
+              [{copy.contact}]
+            </a>
+          </nav>
         </div>
-
-        <div className="mt-4 text-center text-xs text-muted-foreground/60">{copy.builtWith}</div>
       </div>
     </footer>
   )

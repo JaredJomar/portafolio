@@ -32,7 +32,7 @@ export default function LanguageSwitcher({ className }: Props) {
       href={nextPathname}
       aria-label={ariaLabel}
       className={
-        "px-3 py-2 rounded-full bg-secondary hover:bg-accent border border-border hover:border-primary/30 transition-all duration-200 shadow-sm hover:shadow-md text-sm font-medium" +
+        "border border-border px-2 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-primary hover:text-primary" +
         (className ? ` ${className}` : "")
       }
     >
