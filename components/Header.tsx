@@ -31,7 +31,7 @@ export default function Header() {
             <LanguageSwitcher />
           </div>
           <button
-            className="p-2 md:hidden"
+            className="-mr-2 p-3 md:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isSpanish ? "Abrir menu" : "Open menu"}
             aria-expanded={isMenuOpen}
@@ -41,10 +41,10 @@ export default function Header() {
         </div>
       </nav>
       {isMenuOpen && (
-        <div className="flex flex-col gap-4 border-b border-border bg-background px-4 py-4 md:hidden">
+        <nav aria-label={isSpanish ? "Menu" : "Menu"} className="flex flex-col border-b border-border bg-background px-4 py-2 md:hidden">
           <NavItems isSpanish={isSpanish} />
-          <LanguageSwitcher className="self-start" />
-        </div>
+          <LanguageSwitcher className="self-start py-2" />
+        </nav>
       )}
     </header>
   )
@@ -70,7 +70,7 @@ function NavItems({ isSpanish }: { isSpanish: boolean }) {
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+            className="py-2 font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
           >
             [{item.label}]
           </a>
@@ -78,7 +78,7 @@ function NavItems({ isSpanish }: { isSpanish: boolean }) {
           <Link
             key={item.label}
             href={item.href}
-            className="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+            className="py-2 font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
           >
             [{item.label}]
           </Link>

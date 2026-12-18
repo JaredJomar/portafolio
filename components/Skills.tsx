@@ -36,7 +36,7 @@ const copy = {
 
 export default function Skills({ locale = "en" }: { locale?: Locale }) {
   return (
-    <section id="skills" className="py-14">
+    <section id="skills" className="scroll-mt-20 py-16">
       <p className="term-label">{copy[locale].eyebrow}</p>
       <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">{copy[locale].title}</h2>
       <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">

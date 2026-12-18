@@ -24,10 +24,10 @@ export default function Footer() {
   }
 
   const linkClass =
-    "font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+    "py-2 font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
 
   return (
-    <footer className="mt-24 border-t border-border">
+    <footer className="mt-20 border-t border-border">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div>
@@ -40,9 +40,12 @@ export default function Footer() {
             <p className="mt-1 font-mono text-xs text-muted-foreground/70">
               {copy.builtWith}
             </p>
+            <p className="mt-4 font-mono text-xs text-muted-foreground/50" aria-hidden="true">
+              <span className="text-primary">$</span> exit 0
+            </p>
           </div>
 
-          <nav className="flex flex-wrap gap-x-6 gap-y-2">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6">
             <Link href={localeHome} className={linkClass}>
               [{copy.home}]
             </Link>

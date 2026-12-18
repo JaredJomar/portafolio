@@ -58,7 +58,7 @@ function Section({
   children: React.ReactNode
 }) {
   return (
-    <section className="border-t border-border py-8">
+    <section className="border-t border-border py-9">
       <h2 className="font-mono text-sm font-semibold uppercase tracking-[0.14em]">
         <span className="text-primary">##</span> {title}
       </h2>
@@ -69,7 +69,7 @@ function Section({
 
 function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-2">
+    <ul className="max-w-3xl space-y-2.5">
       {items.map((item) => (
         <li key={item} className="flex gap-3 leading-relaxed text-muted-foreground">
           <span className="font-mono text-primary">-</span>
@@ -98,11 +98,11 @@ export default function ProjectDetail({
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="flex flex-wrap items-baseline justify-between gap-4">
           <Link
             href={`/${locale}/projects`}
-            className="font-mono text-sm text-primary hover:underline"
+            className="term-link"
           >
             [&lt;- {labels.back}]
           </Link>
@@ -132,7 +132,7 @@ export default function ProjectDetail({
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="term-link"
                 >
                   [{item.label}]
                 </a>
@@ -148,17 +148,18 @@ export default function ProjectDetail({
             </h2>
             <div className="mt-6 space-y-8">
               {project.screenshots.map(({ src, alt, caption }) => (
-                <figure key={src}>
+                <figure key={src} className="shot-frame">
                   <img
                     src={getImageSrc(src)}
                     alt={alt}
-                    className="w-full border border-border bg-muted"
+                    className="w-full bg-muted"
                     loading="lazy"
                     decoding="async"
                   />
                   {caption ? (
-                    <figcaption className="mt-2 font-mono text-xs text-muted-foreground">
-                      {caption}
+                    <figcaption className="shot-caption">
+                      <span>{caption}</span>
+                      <span className="shrink-0 text-muted-foreground/70">{src.split("/").pop()}</span>
                     </figcaption>
                   ) : null}
                 </figure>
@@ -169,16 +170,16 @@ export default function ProjectDetail({
 
         {content.context ? (
           <Section title={labels.context}>
-            <p className="leading-relaxed text-muted-foreground">{content.context}</p>
+            <p className="max-w-3xl leading-[1.75] text-muted-foreground">{content.context}</p>
           </Section>
         ) : null}
 
         <Section title={labels.problem}>
-          <p className="leading-relaxed text-muted-foreground">{content.problem}</p>
+          <p className="max-w-3xl leading-[1.75] text-muted-foreground">{content.problem}</p>
         </Section>
 
         <Section title={labels.solution}>
-          <p className="leading-relaxed text-muted-foreground">{content.solution}</p>
+          <p className="max-w-3xl leading-[1.75] text-muted-foreground">{content.solution}</p>
         </Section>
 
         {content.decisions?.length ? (
@@ -212,7 +213,7 @@ export default function ProjectDetail({
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
+                  className="term-link"
                 >
                   [{item.label}]
                 </a>

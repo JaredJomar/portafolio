@@ -38,17 +38,17 @@ function CaseStudy({ locale, project }: { locale: Locale; project: Project }) {
       {screenshot ? (
         <Link
           href={`/${locale}/projects/${project.slug}`}
-          className="block overflow-hidden border-b border-border"
+          className="group block overflow-hidden border-b border-border"
         >
           <img
             src={getImageSrc(screenshot.src)}
             alt={screenshot.alt}
-            className="h-64 w-full object-cover object-top sm:h-80"
+            className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
             loading="lazy"
           />
         </Link>
       ) : null}
-      <div className="p-6">
+      <div className="p-5 sm:p-6">
         <h3 className="text-xl font-semibold">
           <Link href={`/${locale}/projects/${project.slug}`} className="hover:text-primary">
             {content.title}
@@ -60,7 +60,7 @@ function CaseStudy({ locale, project }: { locale: Locale; project: Project }) {
         </p>
         <Link
           href={`/${locale}/projects/${project.slug}`}
-          className="mt-4 inline-block font-mono text-sm text-primary hover:underline"
+          className="term-link mt-4 inline-block"
         >
           [{copy[locale].cardCta} -&gt;]
         </Link>
@@ -76,11 +76,11 @@ function IndexRow({ locale, project }: { locale: Locale; project: Project }) {
     <Link
       href={`/${locale}/projects/${project.slug}`}
       data-testid="project-card"
-      className="group grid gap-1 py-4 sm:grid-cols-[14rem_1fr_auto] sm:items-baseline sm:gap-6"
+      className="index-row group grid gap-1 py-4 sm:grid-cols-[14rem_1fr_15rem] sm:items-baseline sm:gap-6"
     >
       <span className="font-semibold group-hover:text-primary">{content.title}</span>
       <span className="text-sm leading-relaxed text-muted-foreground">{content.summary}</span>
-      <span className="font-mono text-xs text-muted-foreground">
+      <span className="font-mono text-xs leading-relaxed text-muted-foreground sm:text-right">
         {content.stack.slice(0, 4).join(" / ")}
       </span>
     </Link>
@@ -104,7 +104,7 @@ export default function FeaturedProjects({ locale }: { locale: Locale }) {
             {copy[locale].description}
           </p>
         </div>
-        <Link href={`/${locale}/projects`} className="font-mono text-sm text-primary hover:underline">
+        <Link href={`/${locale}/projects`} className="term-link">
           [{copy[locale].cta} -&gt;]
         </Link>
       </div>

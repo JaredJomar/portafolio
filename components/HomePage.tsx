@@ -133,11 +133,11 @@ export default function HomePage({ locale }: { locale: Locale }) {
         />
 
         {/* README-style hero */}
-        <section className="border-b border-border py-14 sm:py-20">
+        <section className="border-b border-border py-16 sm:py-24">
           <p className="font-mono text-sm text-muted-foreground">
-            <span className="text-primary">$</span> whoami
+            <span className="text-primary">$</span> whoami<span className="term-cursor" aria-hidden="true" />
           </p>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             Jared Jomar Cruz Colón
           </h1>
           <p className="mt-3 font-mono text-sm text-muted-foreground sm:text-base">
@@ -149,18 +149,18 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
           <dl className="mt-8 space-y-2 font-mono text-sm">
             <div className="flex flex-wrap gap-x-3">
-              <dt className="w-24 shrink-0 text-muted-foreground">stack</dt>
+              <dt className="w-20 shrink-0 text-muted-foreground">stack</dt>
               <dd>{copy.stackLine}</dd>
             </div>
             <div className="flex flex-wrap gap-x-3">
-              <dt className="w-24 shrink-0 text-muted-foreground">status</dt>
+              <dt className="w-20 shrink-0 text-muted-foreground">status</dt>
               <dd>
                 <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary align-middle" />
                 {copy.availability}
               </dd>
             </div>
             <div className="flex flex-wrap gap-x-3">
-              <dt className="w-24 shrink-0 text-muted-foreground">links</dt>
+              <dt className="w-20 shrink-0 text-muted-foreground">links</dt>
               <dd className="flex flex-wrap gap-x-4 gap-y-1">
                 {heroLinks.map((link) =>
                   link.external ? (
@@ -169,7 +169,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-primary hover:underline"
+                      className="term-link"
                     >
                       [{link.label}]
                     </a>
@@ -177,7 +177,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
                     <Link
                       key={link.label}
                       href={link.href}
-                      className="text-primary hover:underline"
+                      className="term-link"
                     >
                       [{link.label}]
                     </Link>
@@ -190,7 +190,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
           <div className="mt-10 flex flex-wrap gap-x-10 gap-y-3 border-t border-border pt-6 font-mono text-sm">
             {copy.stats.map((stat) => (
               <p key={stat.label}>
-                <span className="text-xl font-bold text-foreground">{stat.value}</span>{" "}
+                <span className="text-xl font-bold tabular-nums text-foreground">{stat.value}</span>{" "}
                 <span className="text-muted-foreground">{stat.label}</span>
               </p>
             ))}
@@ -204,7 +204,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
               <p className="term-label">{copy.previewLabel}</p>
               <Link
                 href={`${localePath}/projects/${previewProject.slug}`}
-                className="font-mono text-sm text-primary hover:underline"
+                className="term-link"
               >
                 [{copy.open} -&gt;]
               </Link>
@@ -218,18 +218,19 @@ export default function HomePage({ locale }: { locale: Locale }) {
             {previewProject.screenshots?.[0] ? (
               <Link
                 href={`${localePath}/projects/${previewProject.slug}`}
-                className="mt-6 block overflow-hidden border border-border"
+                className="shot-frame group mt-6 block"
               >
                 <img
                   src={getImageSrc(previewProject.screenshots[0].src)}
                   alt={previewProject.screenshots[0].alt}
-                  className="w-full object-cover object-top"
+                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.01]"
                   loading="eager"
                 />
               </Link>
             ) : null}
-            <p className="mt-4 font-mono text-xs text-muted-foreground">
-              {previewContent.stack.join(" / ")}
+            <p className="shot-caption">
+              <span>{previewProject.screenshots?.[0]?.caption ?? previewContent.title}</span>
+              <span className="shrink-0">{previewContent.stack.join(" / ")}</span>
             </p>
           </section>
         ) : null}
