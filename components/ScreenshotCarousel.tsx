@@ -69,12 +69,10 @@ export default function ScreenshotCarousel({
   if (!total) return null
   const shot = screenshots[index]
 
-  const imgClass =
-    variant === "featured"
-      ? "h-48 w-full object-cover object-top sm:h-56"
-      : variant === "preview"
-        ? "aspect-[16/10] w-full object-cover object-top"
-        : "w-full bg-muted"
+  // Global photo size: every main screenshot, in every variant, occupies the
+  // same 16/10 box. object-contain keeps portrait shots undistorted on the
+  // neutral background instead of cropping or stretching them.
+  const imgClass = "aspect-[16/10] w-full bg-muted object-contain object-center"
 
   return (
     <figure
@@ -173,7 +171,7 @@ export default function ScreenshotCarousel({
                 src={getImageSrc(s.src)}
                 alt=""
                 aria-hidden="true"
-                className="h-12 w-20 object-cover object-top"
+                className="aspect-[16/10] w-20 bg-muted object-contain object-center"
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -183,7 +181,7 @@ export default function ScreenshotCarousel({
         </div>
       ) : variant === "featured" ? (
         <div aria-hidden="true" className="flex justify-center gap-2 border-t border-border bg-background/60 px-2 py-2">
-          <span className="block h-12 w-20 border-2 border-transparent" />
+          <span className="block aspect-[16/10] w-20 border-2 border-transparent" />
         </div>
       ) : null}
     </figure>
