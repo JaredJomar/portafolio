@@ -6,7 +6,6 @@ import Header from "@/components/Header"
 import Skills from "@/components/Skills"
 import { projects } from "@/data/projects"
 import { SITE_URL, SOCIAL_LINKS } from "@/lib/site"
-import ScreenshotCarousel from "@/components/ScreenshotCarousel"
 
 type Locale = "en" | "es"
 
@@ -25,23 +24,6 @@ const homeCopy = {
       resume: "resume",
       email: "email",
     },
-    previewLabel: "latest case study",
-    open: "open",
-    proofTitle: "What I optimize for",
-    proofCards: [
-      {
-        title: "Clear user flows",
-        body: "Interfaces that reduce friction and keep the core workflow obvious.",
-      },
-      {
-        title: "Reliable implementation",
-        body: "APIs, auth, databases, and desktop tooling wired with practical scope.",
-      },
-      {
-        title: "Projects with depth",
-        body: "Case studies grounded in tradeoffs, tooling choices, and repeatable setup.",
-      },
-    ],
     stats: [
       { value: `${projects.length}+`, label: "public projects" },
       {
@@ -66,23 +48,6 @@ const homeCopy = {
       resume: "cv",
       email: "email",
     },
-    previewLabel: "caso de estudio reciente",
-    open: "abrir",
-    proofTitle: "Lo que priorizo al construir",
-    proofCards: [
-      {
-        title: "Flujos claros",
-        body: "Interfaces que reducen la fricción y hacen evidente el flujo principal.",
-      },
-      {
-        title: "Implementación confiable",
-        body: "APIs, autenticación, bases de datos y tooling conectados con un alcance realista.",
-      },
-      {
-        title: "Proyectos con profundidad",
-        body: "Casos de estudio respaldados por decisiones técnicas, tradeoffs claros y un setup reproducible.",
-      },
-    ],
     stats: [
       { value: `${projects.length}+`, label: "proyectos públicos" },
       {
@@ -97,10 +62,6 @@ const homeCopy = {
 export default function HomePage({ locale }: { locale: Locale }) {
   const copy = homeCopy[locale]
   const localePath = locale === "en" ? "/en" : "/es"
-  const previewProject =
-    projects.find((project) => project.slug === "arca") ??
-    projects.find((project) => project.featured && project.screenshots?.length)
-  const previewContent = previewProject?.content[locale]
 
   const personJsonLd = {
     "@context": "https://schema.org",
@@ -197,57 +158,6 @@ export default function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* Latest case study, large screenshot */}
-        {previewProject && previewContent ? (
-          <section className="border-b border-border py-14">
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="term-label">{copy.previewLabel}</p>
-              <Link
-                href={`${localePath}/projects/${previewProject.slug}`}
-                className="term-link"
-              >
-                [{copy.open} -&gt;]
-              </Link>
-            </div>
-            <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">
-              {previewContent.title}
-            </h2>
-            <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
-              {previewContent.summary}
-            </p>
-            {previewProject.screenshots?.length ? (
-              <div className="mt-6">
-                <ScreenshotCarousel
-                  screenshots={previewProject.screenshots}
-                  locale={locale}
-                  label={previewContent.title}
-                  variant="preview"
-                  footerRight={previewContent.stack.join(" / ")}
-                />
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-
-        {/* Working style */}
-        <section className="border-b border-border py-14">
-          <p className="term-label">{locale === "en" ? "working style" : "forma de trabajo"}</p>
-          <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">{copy.proofTitle}</h2>
-          <div className="mt-8 divide-y divide-border border-y border-border">
-            {copy.proofCards.map((card, index) => (
-              <article
-                key={card.title}
-                className="grid gap-2 py-5 sm:grid-cols-[3rem_16rem_1fr] sm:gap-6"
-              >
-                <p className="font-mono text-sm text-primary">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h3 className="font-semibold">{card.title}</h3>
-                <p className="leading-relaxed text-muted-foreground">{card.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
 
         <FeaturedProjects locale={locale} />
         <Skills locale={locale} />
