@@ -218,7 +218,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
             {previewProject.screenshots?.[0] ? (
               <Link
                 href={`${localePath}/projects/${previewProject.slug}`}
-                className="shot-frame group mt-6 block"
+                className="shot-frame group mt-6 block max-w-[720px]"
               >
                 <img
                   src={getImageSrc(previewProject.screenshots[0].src)}
@@ -228,7 +228,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
                 />
               </Link>
             ) : null}
-            <p className="shot-caption">
+            <p className="shot-caption max-w-[720px] border border-t-0 border-border">
               <span>{previewProject.screenshots?.[0]?.caption ?? previewContent.title}</span>
               <span className="shrink-0">{previewContent.stack.join(" / ")}</span>
             </p>

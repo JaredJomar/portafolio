@@ -43,7 +43,7 @@ function CaseStudy({ locale, project }: { locale: Locale; project: Project }) {
           <img
             src={getImageSrc(screenshot.src)}
             alt={screenshot.alt}
-            className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
+            className="h-48 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015] sm:h-56"
             loading="lazy"
           />
         </Link>
@@ -109,9 +109,9 @@ export default function FeaturedProjects({ locale }: { locale: Locale }) {
         </Link>
       </div>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {top.map((project, index) => (
-          <div key={project.slug} className={index === 0 ? "lg:col-span-2" : undefined}>
+          <div key={project.slug} className={undefined}>
             <CaseStudy locale={locale} project={project} />
           </div>
         ))}

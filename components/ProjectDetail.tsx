@@ -146,9 +146,9 @@ export default function ProjectDetail({
             <h2 className="font-mono text-sm font-semibold uppercase tracking-[0.14em]">
               <span className="text-primary">##</span> {labels.screenshots}
             </h2>
-            <div className="mt-6 space-y-8">
+            <div className="mt-6 space-y-6">
               {project.screenshots.map(({ src, alt, caption }) => (
-                <figure key={src} className="shot-frame">
+                <figure key={src} className="shot-frame max-w-[720px]">
                   <img
                     src={getImageSrc(src)}
                     alt={alt}
