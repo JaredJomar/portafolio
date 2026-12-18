@@ -370,7 +370,7 @@ const projectSeeds: ProjectSeed[] = [
     title: "ARCA",
     icon: "fa-landmark",
     description:
-      "Capstone web platform for managing Puerto Rico's archaeological records: P1 to P5 field record forms, field dashboard, and role-based interfaces. Front-end lead on a 5-person team, delivered December 2026.",
+      "Capstone web platform for managing Puerto Rico's archaeological records: P1 to P5 field record forms, field dashboard, and role-based interfaces. Front-end lead on a 5-person team, delivered December 16, 2026.",
     technologies: ["Next.js", "React", "TypeScript", "IBM Carbon"],
     link: "https://jaredjomar.github.io/portafolio/en/projects/arca",
     screenshots: [
@@ -393,7 +393,7 @@ const projectSeeds: ProjectSeed[] = [
     content: {
       en: {
         summary:
-          "Capstone project delivered in December 2026: a responsive web platform for managing Puerto Rico's archaeological data, with P1 to P5 field record forms, a field dashboard, and role-based interfaces. I led the front-end work on a 5-person team.",
+          "Capstone project delivered on December 16, 2026: a responsive web platform for managing Puerto Rico's archaeological data, with P1 to P5 field record forms, a field dashboard, and role-based interfaces. I led the front-end work on a 5-person team.",
         context:
           "Built as the Computer Engineering capstone at UPR Mayagüez for the UC San Diego Department of Anthropology, which needs a centralized, reliable way to record, locate, and manage Puerto Rico's archaeological data.",
         problem:
@@ -413,15 +413,14 @@ const projectSeeds: ProjectSeed[] = [
           "Integration with backend APIs for records and auth",
         ],
         results: [
-          "Delivered to the UC San Diego Department of Anthropology in December 2026, with the final presentation on December 15, 2026.",
-          "Final budget: $129,036.13 spent, $0.00 variation.",
+          "Delivered to the UC San Diego Department of Anthropology on December 16, 2026.",
         ],
         stack: ["Next.js", "React", "TypeScript", "IBM Carbon"],
         links: {},
       },
       es: {
         summary:
-          "Proyecto capstone entregado en diciembre de 2026: plataforma web responsiva para gestionar los datos arqueológicos de Puerto Rico, con formularios de campo P1 a P5, panel de campo e interfaces por roles. Lideré el front-end en un equipo de 5 personas.",
+          "Proyecto capstone entregado el 16 de diciembre de 2026: plataforma web responsiva para gestionar los datos arqueológicos de Puerto Rico, con formularios de campo P1 a P5, panel de campo e interfaces por roles. Lideré el front-end en un equipo de 5 personas.",
         context:
           "Proyecto capstone de Ingeniería en Computadoras en UPR Mayagüez para el Departamento de Antropología de UC San Diego, que necesita una forma centralizada y confiable de registrar, ubicar y gestionar los datos arqueológicos de Puerto Rico.",
         problem:
@@ -441,8 +440,7 @@ const projectSeeds: ProjectSeed[] = [
           "Integración con APIs del backend para registros y autenticación",
         ],
         results: [
-          "Entregado al Departamento de Antropología de UC San Diego en diciembre de 2026, con la presentación final el 15 de diciembre de 2026.",
-          "Presupuesto final: $129,036.13 gastados, variación de $0.00.",
+          "Entregado al Departamento de Antropología de UC San Diego el 16 de diciembre de 2026.",
         ],
         stack: ["Next.js", "React", "TypeScript", "IBM Carbon"],
         links: {},
