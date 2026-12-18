@@ -8,8 +8,8 @@ import { getImageSrc } from "@/lib/utils"
 type Locale = "en" | "es"
 
 const copy = {
-  en: { prev: "prev", next: "next", prevLabel: "Previous photo", nextLabel: "Next photo", photo: "Photo", show: "Show photo" },
-  es: { prev: "ant", next: "sig", prevLabel: "Foto anterior", nextLabel: "Foto siguiente", photo: "Foto", show: "Mostrar foto" },
+  en: { photo: "Photo", show: "Show photo" },
+  es: { photo: "Foto", show: "Mostrar foto" },
 } as const
 
 export default function ScreenshotCarousel({
@@ -146,31 +146,15 @@ export default function ScreenshotCarousel({
           ) : null}
         </span>
         {multi ? (
-          <span className="flex shrink-0 items-center gap-2 font-mono text-xs">
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label={labels.prevLabel}
-              className="term-link px-1 py-1"
-            >
-              [&lt; {labels.prev}]
-            </button>
+          <span className="shrink-0 font-mono text-xs">
             <span aria-label={`${labels.photo} ${index + 1} / ${total}`} className="tabular-nums text-muted-foreground">
               {index + 1}/{total}
             </span>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label={labels.nextLabel}
-              className="term-link px-1 py-1"
-            >
-              [{labels.next} &gt;]
-            </button>
           </span>
         ) : null}
       </figcaption>
       {multi ? (
-        <div className="flex gap-2 overflow-x-auto border-t border-border bg-background/60 px-2 py-2" role="tablist" aria-label={label}>
+        <div className="flex justify-center gap-2 overflow-x-auto border-t border-border bg-background/60 px-2 py-2" role="tablist" aria-label={label}>
           {screenshots.map((s, i) => (
             <button
               key={s.src}
