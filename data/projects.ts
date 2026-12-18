@@ -692,6 +692,23 @@ const projectSeeds: ProjectSeed[] = [
       "Windows system tray app that monitors OpenAI Codex usage limits and reset times at a glance.",
     technologies: ["Python", "Windows", "System Tray", "API Monitoring"],
     link: "https://github.com/JaredJomar/ai-usage-tray",
+    screenshots: [
+      {
+        src: "/ai-usage-tray-dashboard-dark.png",
+        alt: "AI Usage Tray dashboard showing Codex 5-hour and weekly remaining usage",
+        caption: "Codex usage dashboard",
+      },
+      {
+        src: "/ai-usage-tray-analytics-dark.png",
+        alt: "AI Usage Tray analytics view with usage charts",
+        caption: "Usage analytics",
+      },
+      {
+        src: "/ai-usage-tray-tray-tooltip-current.png",
+        alt: "AI Usage Tray system tray tooltip with current usage",
+        caption: "System tray tooltip",
+      },
+    ],
   },
   {
     slug: "cracking-the-crime-code",
