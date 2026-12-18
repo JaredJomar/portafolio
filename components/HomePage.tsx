@@ -13,7 +13,7 @@ type Locale = "en" | "es"
 
 const homeCopy = {
   en: {
-    eyebrow: "Computer Engineering Student · Puerto Rico",
+    eyebrow: "Computer Engineering Graduate · Puerto Rico",
     title: "I build practical software with clear product intent.",
     description:
       "Portfolio focused on full-stack web apps, desktop tooling, automation, and applied AI workflows. I care about useful scope, strong defaults, and maintainable delivery.",
@@ -45,7 +45,7 @@ const homeCopy = {
     ],
   },
   es: {
-    eyebrow: "Estudiante de Ingeniería en Computadoras · Puerto Rico",
+    eyebrow: "Graduado de Ingeniería en Computadoras · Puerto Rico",
     title: "Construyo software útil con enfoque de producto y ejecución clara.",
     description:
       "Portafolio centrado en aplicaciones web full-stack, herramientas de escritorio, automatización y flujos de IA aplicada. Me enfoco en resolver problemas reales con buen criterio técnico, alcance útil y código mantenible.",
@@ -93,8 +93,8 @@ export default function HomePage({ locale }: { locale: Locale }) {
     url: `${SITE_URL}${localePath}/`,
     jobTitle:
       locale === "en"
-        ? "Computer Engineering Student"
-        : "Estudiante de Ingeniería en Computadoras",
+        ? "Computer Engineering Graduate"
+        : "Graduado de Ingeniería en Computadoras",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Puerto Rico",

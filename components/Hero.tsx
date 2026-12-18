@@ -29,7 +29,7 @@ export default function Hero() {
                     , I'm Jared Cruz!
                 </h1>
                 <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-10 font-medium">
-                    Computer Engineering Student | Puerto Rico
+                    Computer Engineering Graduate | Puerto Rico
                 </p>
                 <div className="relative group mb-12 transform transition-all duration-300 hover:scale-[1.01]">
                     {!codingImageError ? (
@@ -72,7 +72,7 @@ export default function Hero() {
                         </li>
                         <li className="flex items-start gap-3">
                             <span className="mt-2 w-2 h-2 rounded-full bg-primary shrink-0"></span>
-                            <span className="text-base">Computer Engineering student passionate about full-stack development, cloud deployment, Artificial Intelligence 🤖, and system design</span>
+                            <span className="text-base">Computer Engineering graduate passionate about full-stack development, cloud deployment, Artificial Intelligence 🤖, and system design</span>
                         </li>
                         <li className="flex items-start gap-3">
                             <span className="mt-2 w-2 h-2 rounded-full bg-primary shrink-0"></span>
