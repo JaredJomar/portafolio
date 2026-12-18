@@ -181,6 +181,10 @@ export default function ScreenshotCarousel({
             </button>
           ))}
         </div>
+      ) : variant === "featured" ? (
+        <div aria-hidden="true" className="flex justify-center gap-2 border-t border-border bg-background/60 px-2 py-2">
+          <span className="block h-12 w-20 border-2 border-transparent" />
+        </div>
       ) : null}
     </figure>
   )

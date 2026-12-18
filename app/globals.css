@@ -122,5 +122,5 @@
 .index-row:hover::before, .index-row:focus-visible::before { opacity: 1; }
 .shot-frame { @apply overflow-hidden border border-border bg-card; }
 .shot-caption {
-  @apply flex items-baseline justify-between gap-4 border-t border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground;
+  @apply flex min-h-[2.25rem] items-center justify-between gap-4 border-t border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground;
 }

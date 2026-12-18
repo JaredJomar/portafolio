@@ -33,7 +33,7 @@ function CaseStudy({ locale, project }: { locale: Locale; project: Project }) {
   const content = project.content[locale]
 
   return (
-    <article data-testid="project-card" className="border border-border bg-card">
+    <article data-testid="project-card" className="flex h-full flex-col border border-border bg-card">
       {project.screenshots?.length ? (
         <ScreenshotCarousel
           screenshots={project.screenshots}
@@ -42,7 +42,7 @@ function CaseStudy({ locale, project }: { locale: Locale; project: Project }) {
           variant="featured"
         />
       ) : null}
-      <div className="p-5 sm:p-6">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="text-xl font-semibold">
           <Link href={`/${locale}/projects/${project.slug}`} className="hover:text-primary">
             {content.title}
@@ -54,7 +54,7 @@ function CaseStudy({ locale, project }: { locale: Locale; project: Project }) {
         </p>
         <Link
           href={`/${locale}/projects/${project.slug}`}
-          className="term-link mt-4 inline-block"
+          className="term-link mt-auto inline-block pt-4"
         >
           [{copy[locale].cardCta} -&gt;]
         </Link>
@@ -108,9 +108,9 @@ export default function FeaturedProjects({ locale }: { locale: Locale }) {
         </Link>
       </div>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-10 grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
         {top.map((project, index) => (
-          <div key={project.slug} className={undefined}>
+          <div key={project.slug} className="h-full">
             <CaseStudy locale={locale} project={project} />
           </div>
         ))}
